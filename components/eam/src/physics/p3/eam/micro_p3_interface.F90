@@ -43,7 +43,10 @@ module micro_p3_interface
   use ppgrid,         only: begchunk, endchunk, pcols, pver, pverp,psubcols
   use cam_history_support, only: add_hist_coord
   use iop_data_mod,   only: precip_off
-       
+
+  use pytorch_test,   only: init_neural_net, neural_net
+  use ftorch_inference,   only: inference
+
   implicit none
   save
 
@@ -458,7 +461,17 @@ end subroutine micro_p3_readnl
 
     call micro_p3_utils_init(cpair,rair,rh2o,rhoh2o,mwh2o,mwdry,gravit,latvap,latice, &
              cpliq,tmelt,pi,iulog,masterproc)
-         
+    
+    ! Addisu FTorch Example from CESM
+    ! Test for neural network initialization (idealized)
+    !call init_neural_net()
+    ! Test for neural network run (idealized)
+    ! call neural_net()
+    
+    ! FTorch Library Example 
+    call inference()
+
+
     ! CALL P3 INIT:
     !==============
     !might want to add all E3SM parameter vals to p3_init call...

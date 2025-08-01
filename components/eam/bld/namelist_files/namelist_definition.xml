@@ -2476,6 +2476,11 @@ Embryonic rain size from autoconversion in P3
 Default: 0.000025_rtype
 </entry>
 
+<entry id="p3_warm_rain_method" type="char*16" category="microphys"
+       group="micro_nl" valid_values="kk2000,tau,emulated,boss" >
+Warm rain formation method (autoconversion/accretion or alternatives)
+Default: kk2000
+</entry>
 
 <!-- micro_p3 -->
 <entry id="p3_qc_autoCon_Expon" type="real" category="microphysics"

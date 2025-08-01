@@ -50,6 +50,9 @@
 
 module micro_p3
 
+!   ! Import our library for interfacing with PyTorch
+!   use ftorch, only : torch_model, torch_tensor, torch_delete
+
    ! get real kind from utils
    use physics_utils, only: rtype,rtype8,btype
 

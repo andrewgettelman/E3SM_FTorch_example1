@@ -302,6 +302,12 @@ macro(build_model COMP_CLASS COMP_NAME)
         if (USE_RRTMGPXX)
           target_link_libraries(${TARGET_NAME} PRIVATE rrtmgp rrtmgp_interface)
         endif()
+        target_link_directories(${TARGET_NAME} PRIVATE /global/cfs/cdirs/e3sm/software/libtorch/libtorch-cxx11-abi-shared-with-deps-2.6.0+cu124/lib)
+        target_link_options(${TARGET_NAME} PRIVATE -Wl,-rpath,/global/cfs/cdirs/e3sm/software/libtorch/libtorch-cxx11-abi-shared-with-deps-2.6.0+cu124/lib)
+        target_link_directories(${TARGET_NAME} PRIVATE /opt/nvidia/hpc_sdk/Linux_x86_64/23.1/cuda/12.0/lib64)
+        target_link_options(${TARGET_NAME} PRIVATE -Wl,-rpath,/opt/nvidia/hpc_sdk/Linux_x86_64/23.1/cuda/12.0/lib64)
+        target_link_libraries(${TARGET_NAME} PRIVATE /global/cfs/cdirs/m4549/code/FTorch_ifx2/build/libftorch.so)
+        target_include_directories(${TARGET_NAME} PRIVATE /global/cfs/cdirs/m4549/code/FTorch_ifx2/build/modules)
       endif()
       if (COMP_NAME STREQUAL "elm")
         if (USE_PETSC)
@@ -314,6 +320,18 @@ macro(build_model COMP_CLASS COMP_NAME)
       endif ()
     endif()
   endif()
+
+# This compiles but throws an error:  (now it does not compile even)
+# 111: [ERROR]: Unknown device: -112. If you have recently updated the caffe2.proto file to add a new device type, did you forget to update the DeviceTypeName() function to reflect such recent changes?
+# (Might need to have compiled the FTorch code with this version? )
+
+#        target_link_directories(${TARGET_NAME} PRIVATE /global/cfs/cdirs/e3sm/software/libtorch/libtorch-cxx11-abi-shared-with-deps-2.6.0+cu124/lib)
+#        target_link_options(${TARGET_NAME} PRIVATE -Wl,-rpath,/global/cfs/cdirs/e3sm/software/libtorch/libtorch-cxx11-abi-shared-with-deps-2.6.0+cu124/lib)
+
+# This compiles but does not run:
+#        target_link_directories(${TARGET_NAME} PRIVATE /global/homes/a/agett/.local/perlmutter/python-3.11/lib/python3.11/site-packages/torch/lib)
+#        target_link_options(${TARGET_NAME} PRIVATE -Wl,-rpath,/global/homes/a/agett/.local/perlmutter/python-3.11/lib/python3.11/site-packages/torch/lib)
+
 
   # Subtle: In order for fortran dependency scanning to work, our CPPFPP/DEFS must be registered
   # as COMPILE_DEFINITIONS, not simple added via CMAKE_Fortran_Flags. Also, CPPDEFS *must*
